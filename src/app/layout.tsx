@@ -8,7 +8,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'VinoBodega',
-  description: 'Exquisite Wine Cellars for the Modern Connoisseur',
+  description: 'Bodegas de vino exquisitas para el conocedor moderno',
 };
 
 export default function RootLayout({

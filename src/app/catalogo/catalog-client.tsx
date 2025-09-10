@@ -40,9 +40,9 @@ export function CatalogClient() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-headline font-bold tracking-tight sm:text-5xl">Our Collection</h1>
+        <h1 className="text-4xl font-headline font-bold tracking-tight sm:text-5xl">Nuestra Colección</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          Find the perfect wine cellar to match your style and collection size.
+          Encuentre la bodega de vino perfecta que combine con su estilo y el tamaño de su colección.
         </p>
       </div>
 
@@ -50,11 +50,11 @@ export function CatalogClient() {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-lg flex justify-between items-center">
-              Filters
+              Filtros
               {hasActiveFilters && (
                 <Button variant="ghost" size="sm" onClick={resetFilters}>
                   <X className="mr-2 h-4 w-4" />
-                  Reset Filters
+                  Restablecer Filtros
                 </Button>
               )}
             </CardTitle>
@@ -63,7 +63,7 @@ export function CatalogClient() {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Price Range: ${priceRange[0]} - ${priceRange[1]}
+                  Rango de Precios: ${priceRange[0]} - ${priceRange[1]}
                 </label>
                 <Slider
                   min={0}
@@ -74,22 +74,22 @@ export function CatalogClient() {
                 />
               </div>
               <FilterSelect
-                label="Capacity (bottles)"
-                placeholder="Any Capacity"
+                label="Capacidad (botellas)"
+                placeholder="Cualquier Capacidad"
                 value={selectedCapacity}
                 onValueChange={setSelectedCapacity}
                 items={capacities.map(c => ({ value: c.toString(), label: `${c}+` }))}
               />
               <FilterSelect
                 label="Material"
-                placeholder="Any Material"
+                placeholder="Cualquier Material"
                 value={selectedMaterial}
                 onValueChange={setSelectedMaterial}
                 items={materials.map(m => ({ value: m, label: m }))}
               />
               <FilterSelect
                 label="Color"
-                placeholder="Any Color"
+                placeholder="Cualquier Color"
                 value={selectedColor}
                 onValueChange={setSelectedColor}
                 items={colors.map(c => ({ value: c, label: c }))}
@@ -106,8 +106,8 @@ export function CatalogClient() {
           ))
         ) : (
           <div className="col-span-full text-center py-20">
-            <h3 className="text-2xl font-headline">No Products Found</h3>
-            <p className="text-muted-foreground mt-2">Try adjusting your filters to find what you're looking for.</p>
+            <h3 className="text-2xl font-headline">No se encontraron productos</h3>
+            <p className="text-muted-foreground mt-2">Intente ajustar sus filtros para encontrar lo que busca.</p>
           </div>
         )}
       </div>
@@ -130,7 +130,7 @@ function FilterSelect({ label, placeholder, value, onValueChange, items }: {
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="any">Any</SelectItem>
+          <SelectItem value="any">Cualquiera</SelectItem>
           {items.map(item => (
             <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
           ))}

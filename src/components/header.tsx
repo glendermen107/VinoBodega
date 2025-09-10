@@ -53,7 +53,7 @@ export function AppHeader() {
               className="md:hidden"
             >
               <Menu className="h-5 w-5" />
-              <span className="sr-only">Toggle Menu</span>
+              <span className="sr-only">Alternar Menú</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="pr-0">

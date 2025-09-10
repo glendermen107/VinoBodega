@@ -3,8 +3,8 @@ export type WineCellar = {
   name: string;
   price: number;
   capacity: number;
-  material: 'Wood' | 'Stainless Steel' | 'Aluminum';
-  color: 'Black' | 'Silver' | 'Brown' | 'Natural';
+  material: 'Madera' | 'Acero inoxidable' | 'Aluminio';
+  color: 'Negro' | 'Plata' | 'Marrón' | 'Natural';
   image: string;
   description: string;
   features: string[];

@@ -13,7 +13,7 @@ export async function generateDescriptionAction(
     const output = await generateWineCellarDescription(input);
     return output;
   } catch (error) {
-    console.error("Error in generateDescriptionAction:", error);
-    throw new Error("Failed to generate description.");
+    console.error("Error en generateDescriptionAction:", error);
+    throw new Error("No se pudo generar la descripción.");
   }
 }

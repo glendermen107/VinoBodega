@@ -16,16 +16,16 @@ export default function Home() {
             <div className="flex flex-col justify-center space-y-4">
               <div className="space-y-2">
                 <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  VinoBodega: The Art of Preservation
+                  VinoBodega: El Arte de la Preservación
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Discover our exclusive collection of wine cellars, designed to protect and enhance your finest selections. Elegance, technology, and tradition in perfect harmony.
+                  Descubra nuestra exclusiva colección de bodegas de vino, diseñadas para proteger y realzar sus mejores selecciones. Elegancia, tecnología y tradición en perfecta armonía.
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
                 <Button asChild size="lg">
                   <Link href="/catalogo">
-                    Explore Catalog
+                    Explorar Catálogo
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -33,10 +33,10 @@ export default function Home() {
             </div>
             <Image
               src="https://picsum.photos/1200/800"
-              alt="Hero Wine Cellar"
+              alt="Bodega de vino principal"
               width={1200}
               height={800}
-              data-ai-hint="wine cellar"
+              data-ai-hint="bodega de vino"
               className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
             />
           </div>
@@ -47,9 +47,9 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-5xl">Featured Products</h2>
+              <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-5xl">Productos Destacados</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Explore our handpicked selection of top-rated wine cellars, combining state-of-the-art technology with timeless design.
+                Explore nuestra selección de bodegas de vino mejor valoradas, que combinan tecnología de punta con un diseño atemporal.
               </p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function Home() {
            <div className="flex justify-center">
               <Button asChild variant="secondary">
                 <Link href="/catalogo">
-                  View All Products
+                  Ver Todos los Productos
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -73,10 +73,10 @@ export default function Home() {
         <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
           <div className="space-y-3">
             <h2 className="text-3xl font-headline font-bold tracking-tighter md:text-4xl/tight">
-              Crafted for the Connoisseur
+              Hecho para el Conocedor
             </h2>
             <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Our commitment to quality ensures every bottle is stored in its ideal environment. Experience the peace of mind that comes with a VinoBodega cellar.
+              Nuestro compromiso con la calidad garantiza que cada botella se almacene en su entorno ideal. Experimente la tranquilidad que brinda una bodega VinoBodega.
             </p>
           </div>
         </div>

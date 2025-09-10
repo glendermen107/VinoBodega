@@ -7,10 +7,10 @@ export default function NosotrosPage() {
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl font-headline font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Our Passion for Wine
+            Nuestra Pasión por el Vino
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-xl text-muted-foreground">
-            At VinoBodega, we believe that every bottle of wine tells a story. Our mission is to provide the perfect home for those stories to mature.
+            En VinoBodega, creemos que cada botella de vino cuenta una historia. Nuestra misión es proporcionar el hogar perfecto para que esas historias maduren.
           </p>
         </div>
 
@@ -18,22 +18,22 @@ export default function NosotrosPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-3xl font-headline font-bold text-foreground">
-                Our Story
+                Nuestra Historia
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Founded by a group of passionate oenophiles, VinoBodega was born from a simple desire: to create wine storage that is as beautiful as it is functional. We were tired of compromising between technology and aesthetics. So, we set out to design and build wine cellars that we would be proud to have in our own homes.
+                Fundada por un grupo de enófilos apasionados, VinoBodega nació de un simple deseo: crear un almacenamiento de vino que sea tan hermoso como funcional. Estábamos cansados de comprometer la tecnología por la estética. Así que nos propusimos diseñar y construir bodegas de vino que estuviéramos orgullosos de tener en nuestros propios hogares.
               </p>
               <p className="mt-4 text-lg text-muted-foreground">
-                Today, we combine cutting-edge cooling technology with artisanal craftsmanship to offer a collection that honors the tradition of winemaking while embracing modern innovation.
+                Hoy, combinamos tecnología de enfriamiento de vanguardia con artesanía para ofrecer una colección que honra la tradición de la vinificación mientras abraza la innovación moderna.
               </p>
             </div>
             <div className="aspect-square relative">
                 <Image
                     src="https://picsum.photos/800/800?random=10"
-                    alt="Craftsmanship"
+                    alt="Artesanía"
                     fill
                     className="object-cover rounded-lg shadow-lg"
-                    data-ai-hint="wine making"
+                    data-ai-hint="elaboración de vino"
                 />
             </div>
           </div>
@@ -46,10 +46,10 @@ export default function NosotrosPage() {
                 <Leaf className="h-6 w-6" />
               </div>
               <h3 className="mt-5 text-2xl font-headline font-medium text-foreground">
-                Our Mission
+                Nuestra Misión
               </h3>
               <p className="mt-2 text-base text-muted-foreground">
-                To preserve the integrity and enhance the potential of every wine collection by providing superior storage solutions with exceptional design and service.
+                Preservar la integridad y mejorar el potencial de cada colección de vinos proporcionando soluciones de almacenamiento superiores con un diseño y servicio excepcionales.
               </p>
             </div>
 
@@ -58,10 +58,10 @@ export default function NosotrosPage() {
                 <Eye className="h-6 w-6" />
               </div>
               <h3 className="mt-5 text-2xl font-headline font-medium text-foreground">
-                Our Vision
+                Nuestra Visión
               </h3>
               <p className="mt-2 text-base text-muted-foreground">
-                To be the most trusted and admired brand in wine preservation, known for our commitment to quality, innovation, and the celebration of wine culture worldwide.
+                Ser la marca más confiable y admirada en la preservación del vino, conocida por nuestro compromiso con la calidad, la innovación y la celebración de la cultura del vino en todo el mundo.
               </p>
             </div>
 
@@ -70,12 +70,12 @@ export default function NosotrosPage() {
                 <Gem className="h-6 w-6" />
               </div>
               <h3 className="mt-5 text-2xl font-headline font-medium text-foreground">
-                Our Values
+                Nuestros Valores
               </h3>
               <p className="mt-2 text-base text-muted-foreground">
-                <strong>Quality:</strong> Uncompromising standards in every detail. <br />
-                <strong>Passion:</strong> A deep love for wine that inspires all we do. <br/>
-                <strong>Innovation:</strong> Continuously advancing the art of preservation.
+                <strong>Calidad:</strong> Estándares inflexibles en cada detalle. <br />
+                <strong>Pasión:</strong> Un profundo amor por el vino que inspira todo lo que hacemos. <br/>
+                <strong>Innovación:</strong> Avanzando continuamente en el arte de la preservación.
               </p>
             </div>
           </div>

@@ -29,16 +29,16 @@ export function ProductCard({ product }: { product: WineCellar }) {
       if (result.description) {
         setDescription(result.description);
         toast({
-          title: "Description Generated",
-          description: "A new product description has been created.",
+          title: "Descripción Generada",
+          description: "Se ha creado una nueva descripción de producto.",
         });
       }
     } catch (error) {
-      console.error('Failed to generate description:', error);
+      console.error('No se pudo generar la descripción:', error);
        toast({
         variant: "destructive",
-        title: "Generation Failed",
-        description: "Could not generate a new description.",
+        title: "Falló la Generación",
+        description: "No se pudo generar una nueva descripción.",
       });
     } finally {
       setIsGenerating(false);
@@ -54,7 +54,7 @@ export function ProductCard({ product }: { product: WineCellar }) {
             alt={product.name}
             fill
             className="object-cover"
-            data-ai-hint="wine cellar"
+            data-ai-hint="bodega de vino"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </div>
@@ -69,20 +69,20 @@ export function ProductCard({ product }: { product: WineCellar }) {
           <DialogTrigger asChild>
             <Button variant="secondary" className="w-full">
               <Bot className="mr-2 h-4 w-4" />
-              Generate Description
+              Generar Descripción
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Generate AI Description</DialogTitle>
+              <DialogTitle>Generar Descripción con IA</DialogTitle>
               <DialogDescription>
-                Create a new, unique description for the "{product.name}" using AI.
+                Crea una descripción nueva y única para "{product.name}" usando IA.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <h4 className="font-semibold font-headline">Product Attributes</h4>
+              <h4 className="font-semibold font-headline">Atributos del Producto</h4>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="outline">Capacity: {product.capacity} bottles</Badge>
+                <Badge variant="outline">Capacidad: {product.capacity} botellas</Badge>
                 <Badge variant="outline">Material: {product.material}</Badge>
                 <Badge variant="outline">Color: {product.color}</Badge>
                 {product.features.map(f => <Badge key={f} variant="outline">{f}</Badge>)}
@@ -91,12 +91,12 @@ export function ProductCard({ product }: { product: WineCellar }) {
                 {isGenerating ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Generando...
                   </>
                 ) : (
                   <>
                     <Bot className="mr-2 h-4 w-4" />
-                    Generate Now
+                    Generar Ahora
                   </>
                 )}
               </Button>

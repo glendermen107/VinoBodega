@@ -9,24 +9,24 @@ import { Phone, Mail, MapPin } from "lucide-react"
 
 const faqs = [
   {
-    question: "What is the warranty on your wine cellars?",
-    answer: "All our wine cellars come with a 2-year comprehensive warranty covering parts and labor. The compressor unit is covered for 5 years.",
+    question: "¿Cuál es la garantía de sus bodegas de vino?",
+    answer: "Todas nuestras bodegas de vino vienen con una garantía completa de 2 años que cubre piezas y mano de obra. La unidad del compresor está cubierta por 5 años.",
   },
   {
-    question: "How do I choose the right capacity?",
-    answer: "Consider your current collection and how you plan to grow it. We recommend choosing a cellar with at least 25% more capacity than your current number of bottles to allow for future acquisitions.",
+    question: "¿Cómo elijo la capacidad adecuada?",
+    answer: "Considere su colección actual y cómo planea hacerla crecer. Recomendamos elegir una bodega con al menos un 25% más de capacidad que su número actual de botellas para permitir futuras adquisiciones.",
   },
   {
-    question: "What is the difference between single-zone and dual-zone cellars?",
-    answer: "Single-zone cellars maintain one consistent temperature throughout, ideal for long-term aging of a single type of wine. Dual-zone cellars have two independently controlled temperature zones, allowing you to store different types of wine (e.g., reds and whites) at their optimal serving temperatures.",
+    question: "¿Cuál es la diferencia entre las bodegas de una y dos zonas?",
+    answer: "Las bodegas de una zona mantienen una temperatura constante en todo momento, ideal para el envejecimiento a largo plazo de un solo tipo de vino. Las bodegas de dos zonas tienen dos zonas de temperatura controladas de forma independiente, lo que le permite almacenar diferentes tipos de vino (por ejemplo, tintos y blancos) a sus temperaturas óptimas de servicio.",
   },
   {
-    question: "How is shipping handled?",
-    answer: "We offer specialized freight shipping to ensure your wine cellar arrives safely. Standard delivery is curbside, and we also offer a white-glove service that includes in-home placement and setup for an additional fee.",
+    question: "¿Cómo se gestiona el envío?",
+    answer: "Ofrecemos envío de carga especializado para garantizar que su bodega de vino llegue de forma segura. La entrega estándar es en la acera, y también ofrecemos un servicio de guante blanco que incluye la colocación y configuración en el hogar por una tarifa adicional.",
   },
   {
-    question: "Can I customize a wine cellar?",
-    answer: "We offer customization options for our wood series cellars, including different wood types, finishes, and shelving configurations. Please contact our sales team to discuss your specific requirements.",
+    question: "¿Puedo personalizar una bodega de vino?",
+    answer: "Ofrecemos opciones de personalización para nuestras bodegas de la serie de madera, incluyendo diferentes tipos de madera, acabados y configuraciones de estanterías. Póngase en contacto con nuestro equipo de ventas para discutir sus requisitos específicos.",
   },
 ]
 
@@ -35,15 +35,15 @@ export default function AyudaPage() {
     <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="text-center">
         <h1 className="text-4xl font-headline font-extrabold tracking-tight text-foreground sm:text-5xl">
-          Help & Support
+          Ayuda y Soporte
         </h1>
         <p className="mt-4 text-xl text-muted-foreground">
-          We're here to help. Find answers to common questions or get in touch with our team.
+          Estamos aquí para ayudar. Encuentre respuestas a preguntas comunes o póngase en contacto con nuestro equipo.
         </p>
       </div>
 
       <div className="mt-16">
-        <h2 className="text-3xl font-headline font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <h2 className="text-3xl font-headline font-bold text-center mb-8">Preguntas Frecuentes</h2>
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
             <AccordionItem value={`item-${index}`} key={index}>
@@ -59,9 +59,9 @@ export default function AyudaPage() {
       <div className="mt-20">
          <Card>
           <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-headline font-bold">Contact Us</CardTitle>
+            <CardTitle className="text-3xl font-headline font-bold">Contáctenos</CardTitle>
             <CardDescription>
-              Have more questions? Our team is ready to assist you.
+              ¿Tiene más preguntas? Nuestro equipo está listo para ayudarle.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -70,24 +70,24 @@ export default function AyudaPage() {
                 <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-primary-foreground mb-4">
                   <Phone className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl font-semibold">Phone</h3>
-                <p className="text-muted-foreground mt-1">Our support team is available Mon-Fri, 9am-5pm EST.</p>
+                <h3 className="text-xl font-semibold">Teléfono</h3>
+                <p className="text-muted-foreground mt-1">Nuestro equipo de soporte está disponible de lunes a viernes, de 9am a 5pm EST.</p>
                 <a href="tel:+1234567890" className="mt-2 text-primary hover:underline">+1 (234) 567-890</a>
               </div>
               <div className="flex flex-col items-center">
                 <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-primary-foreground mb-4">
                   <Mail className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl font-semibold">Email</h3>
-                <p className="text-muted-foreground mt-1">Send us an email and we'll get back to you within 24 hours.</p>
-                <a href="mailto:support@vinobodega.com" className="mt-2 text-primary hover:underline">support@vinobodega.com</a>
+                <h3 className="text-xl font-semibold">Correo Electrónico</h3>
+                <p className="text-muted-foreground mt-1">Envíenos un correo electrónico y le responderemos en 24 horas.</p>
+                <a href="mailto:support@vinobodega.com" className="mt-2 text-primary hover:underline">soporte@vinobodega.com</a>
               </div>
               <div className="flex flex-col items-center">
                 <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-primary-foreground mb-4">
                   <MapPin className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl font-semibold">Address</h3>
-                <p className="text-muted-foreground mt-1">Visit our showroom:</p>
+                <h3 className="text-xl font-semibold">Dirección</h3>
+                <p className="text-muted-foreground mt-1">Visite nuestra sala de exposición:</p>
                 <p className="mt-2 text-foreground">123 Vineyard Lane, Napa, CA 94558</p>
               </div>
             </div>
