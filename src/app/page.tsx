@@ -37,7 +37,7 @@ export default function Home() {
               width={1200}
               height={800}
               data-ai-hint="bodega de vino"
-              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
+              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square shadow-lg dark:shadow-gray-700"
             />
           </div>
         </div>

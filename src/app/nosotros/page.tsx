@@ -32,7 +32,7 @@ export default function NosotrosPage() {
                     src="https://picsum.photos/800/800?random=10"
                     alt="Artesanía"
                     fill
-                    className="object-cover rounded-lg shadow-lg"
+                    className="object-cover rounded-lg shadow-lg dark:shadow-gray-700"
                     data-ai-hint="elaboración de vino"
                 />
             </div>
