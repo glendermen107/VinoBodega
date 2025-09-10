@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 export function ProductCard({ product }: { product: WineCellar }) {
   const [description, setDescription] = useState(product.description);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const handleGenerateDescription = async () => {
@@ -46,48 +47,68 @@ export function ProductCard({ product }: { product: WineCellar }) {
   };
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <CardHeader className="p-0">
-        <div className="aspect-[4/5] relative">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-cover"
-            data-ai-hint="bodega de vino"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow p-4">
-        <CardTitle className="font-headline text-xl mb-1">{product.name}</CardTitle>
-        <p className="font-bold text-primary text-lg mb-2">${product.price.toFixed(2)}</p>
-        <CardDescription>{description}</CardDescription>
-      </CardContent>
-      <CardFooter className="p-4 pt-0">
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="secondary" className="w-full">
-              <Bot className="mr-2 h-4 w-4" />
-              Generar Descripción
+    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+      <DialogTrigger asChild>
+        <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 cursor-pointer">
+          <CardHeader className="p-0">
+            <div className="aspect-[4/5] relative">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-cover"
+                data-ai-hint="bodega de vino"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            </div>
+          </CardHeader>
+          <CardContent className="flex-grow p-4">
+            <CardTitle className="font-headline text-xl mb-1">{product.name}</CardTitle>
+            <p className="font-bold text-primary text-lg mb-2">${product.price.toFixed(2)}</p>
+            <CardDescription className="line-clamp-3">{description}</CardDescription>
+          </CardContent>
+          <CardFooter className="p-4 pt-0 mt-auto">
+             <Button variant="secondary" className="w-full" onClick={(e) => { e.stopPropagation(); setIsDialogOpen(true); }}>
+              Ver detalles
             </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Generar Descripción con IA</DialogTitle>
-              <DialogDescription>
-                Crea una descripción nueva y única para "{product.name}" usando IA.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4 py-4">
-              <h4 className="font-semibold font-headline">Atributos del Producto</h4>
+          </CardFooter>
+        </Card>
+      </DialogTrigger>
+      <DialogContent className="max-w-3xl">
+        <DialogHeader>
+          <DialogTitle className="font-headline text-2xl">{product.name}</DialogTitle>
+          <DialogDescription>
+            <span className="font-bold text-primary text-xl">${product.price.toFixed(2)}</span>
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
+          <div className="aspect-square relative rounded-lg overflow-hidden">
+             <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-cover"
+                data-ai-hint="bodega de vino"
+              />
+          </div>
+          <div className="flex flex-col space-y-4">
+            <div>
+              <h4 className="font-semibold font-headline mb-2">Descripción</h4>
+              <p className="text-sm text-muted-foreground">{description}</p>
+            </div>
+             <div>
+              <h4 className="font-semibold font-headline mb-2">Atributos</h4>
               <div className="flex flex-wrap gap-2">
                 <Badge variant="outline">Capacidad: {product.capacity} botellas</Badge>
                 <Badge variant="outline">Material: {product.material}</Badge>
                 <Badge variant="outline">Color: {product.color}</Badge>
                 {product.features.map(f => <Badge key={f} variant="outline">{f}</Badge>)}
               </div>
-              <Button onClick={handleGenerateDescription} disabled={isGenerating} className="w-full">
+            </div>
+             <div>
+              <h4 className="font-semibold font-headline mb-2">Generar con IA</h4>
+               <p className="text-sm text-muted-foreground mb-3">Crea una descripción nueva y única para este producto usando IA.</p>
+              <Button onClick={handleGenerateDescription} disabled={isGenerating}>
                 {isGenerating ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -96,14 +117,14 @@ export function ProductCard({ product }: { product: WineCellar }) {
                 ) : (
                   <>
                     <Bot className="mr-2 h-4 w-4" />
-                    Generar Ahora
+                    Generar Nueva Descripción
                   </>
                 )}
               </Button>
             </div>
-          </DialogContent>
-        </Dialog>
-      </CardFooter>
-    </Card>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
