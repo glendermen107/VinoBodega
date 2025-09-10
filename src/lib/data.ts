@@ -11,8 +11,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=1',
     description: 'Un diseño elegante y moderno con control de temperatura avanzado para el coleccionista exigente.',
     features: ['Enfriamiento de doble zona', 'Puerta de vidrio con protección UV', 'Iluminación interior LED'],
-    sqMeters: 2,
-    location: 'Interior',
+    sqMeters: 20,
+    location: 'Metropolitana',
   },
   {
     id: 2,
@@ -24,8 +24,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=2',
     description: 'Hecha a mano con roble macizo, esta bodega combina la estética tradicional con la tecnología moderna.',
     features: ['Compresor sin vibraciones', 'Termostato digital', 'Control de humedad'],
-    sqMeters: 4,
-    location: 'Interior',
+    sqMeters: 40,
+    location: 'Valparaíso',
   },
   {
     id: 3,
@@ -37,8 +37,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=3',
     description: 'Perfecta para espacios pequeños, esta unidad compacta ofrece un rendimiento de primera calidad.',
     features: ['Enfriamiento termoeléctrico', 'Puerta de vidrio ahumado', 'Operación silenciosa'],
-    sqMeters: 1.5,
-    location: 'Interior',
+    sqMeters: 25,
+    location: 'Biobío',
   },
   {
     id: 4,
@@ -50,8 +50,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=4',
     description: 'La solución de almacenamiento definitiva para el conocedor serio, con una capacidad expansiva y una artesanía exquisita.',
     features: ['Temperatura multizona', 'Filtración de aire con carbón', 'Cerradura y llave'],
-    sqMeters: 6,
-    location: 'Interior',
+    sqMeters: 60,
+    location: 'Maule',
   },
   {
     id: 5,
@@ -63,8 +63,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=5',
     description: 'Una pieza llamativa para cualquier hogar moderno, con un diseño minimalista y una potencia de enfriamiento superior.',
     features: ['Controles de pantalla táctil', 'Puerta de vidrio con protección UV', 'Puerta reversible'],
-    sqMeters: 3,
-    location: 'Interior',
+    sqMeters: 30,
+    location: 'Metropolitana',
   },
   {
     id: 6,
@@ -76,8 +76,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=6',
     description: 'Una hermosa mezcla de encanto rústico y características avanzadas, con un acabado de madera oscura.',
     features: ['Control de humedad', 'Termostato digital', 'Estanterías de madera'],
-    sqMeters: 2.5,
-    location: 'Interior',
+    sqMeters: 25,
+    location: 'Los Lagos',
   },
   {
     id: 7,
@@ -89,8 +89,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=7',
     description: 'Almacenamiento de vino de grado profesional con controles ambientales precisos para envejecer su colección perfectamente.',
     features: ['Enfriamiento de doble zona', 'Compresor sin vibraciones', 'Estantes deslizantes'],
-    sqMeters: 5,
-    location: 'Exterior',
+    sqMeters: 50,
+    location: 'Antofagasta',
   },
   {
     id: 8,
@@ -102,8 +102,8 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=8',
     description: 'Una opción de bajo consumo que no compromete el rendimiento. Ideal para el coleccionista con conciencia ecológica.',
     features: ['Enfriamiento termoeléctrico', 'Bajo consumo de energía', 'Iluminación interior LED'],
-    sqMeters: 2,
-    location: 'Exterior',
+    sqMeters: 20,
+    location: 'Valparaíso',
   },
   {
     id: 9,
@@ -115,13 +115,13 @@ export const wineCellars: WineCellar[] = [
     image: 'https://picsum.photos/400/500?random=9',
     description: 'Hecha de pino sostenible, esta bodega ofrece un aspecto natural y elegante.',
     features: ['Termostato digital', 'Control de humedad', 'Estantes extraíbles'],
-    sqMeters: 3.5,
-    location: 'Interior',
+    sqMeters: 35,
+    location: 'Maule',
   },
 ];
 
 export const materials: Array<WineCellar['material']> = ['Madera', 'Acero inoxidable', 'Aluminio'];
 export const colors: Array<WineCellar['color']> = ['Negro', 'Plata', 'Marrón', 'Natural'];
-export const locations: Array<WineCellar['location']> = ['Interior', 'Exterior'];
+export const locations: Array<WineCellar['location']> = ['Antofagasta', 'Valparaíso', 'Metropolitana', 'Maule', 'Biobío', 'Los Lagos'];
 export const capacities = [24, 48, 50, 75, 100, 120, 150, 200, 300];
-export const sqMeters = [1, 2, 3, 4, 5];
+export const sqMeters = [20, 30, 40, 50, 60];
