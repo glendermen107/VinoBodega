@@ -3,10 +3,10 @@
 import { useState, useMemo } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { wineCellars, materials, colors, capacities } from '@/lib/data';
+import { wineCellars, materials, colors, capacities, sqMeters, locations } from '@/lib/data';
 import { ProductCard } from './product-card';
 import type { WineCellar } from '@/lib/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { X } from 'lucide-react';
 
@@ -17,6 +17,8 @@ export function CatalogClient() {
   const [selectedCapacity, setSelectedCapacity] = useState<string | null>(null);
   const [selectedMaterial, setSelectedMaterial] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const [selectedSqMeters, setSelectedSqMeters] = useState<string | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
 
   const filteredCellars = useMemo(() => {
     return wineCellars.filter(cellar => {
@@ -24,18 +26,22 @@ export function CatalogClient() {
       const matchesCapacity = selectedCapacity ? cellar.capacity >= parseInt(selectedCapacity) : true;
       const matchesMaterial = selectedMaterial ? cellar.material === selectedMaterial : true;
       const matchesColor = selectedColor ? cellar.color === selectedColor : true;
-      return withinPrice && matchesCapacity && matchesMaterial && matchesColor;
+      const matchesSqMeters = selectedSqMeters ? cellar.sqMeters >= parseInt(selectedSqMeters) : true;
+      const matchesLocation = selectedLocation ? cellar.location === selectedLocation : true;
+      return withinPrice && matchesCapacity && matchesMaterial && matchesColor && matchesSqMeters && matchesLocation;
     });
-  }, [priceRange, selectedCapacity, selectedMaterial, selectedColor]);
+  }, [priceRange, selectedCapacity, selectedMaterial, selectedColor, selectedSqMeters, selectedLocation]);
 
   const resetFilters = () => {
     setPriceRange([0, maxPrice]);
     setSelectedCapacity(null);
     setSelectedMaterial(null);
     setSelectedColor(null);
+    setSelectedSqMeters(null);
+    setSelectedLocation(null);
   };
   
-  const hasActiveFilters = selectedCapacity || selectedMaterial || selectedColor || priceRange[0] > 0 || priceRange[1] < maxPrice;
+  const hasActiveFilters = selectedCapacity || selectedMaterial || selectedColor || selectedSqMeters || selectedLocation || priceRange[0] > 0 || priceRange[1] < maxPrice;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -48,20 +54,9 @@ export function CatalogClient() {
 
       <div className="sticky top-14 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 py-4 -mx-4 px-4 border-b">
         <Card>
-          <CardHeader>
-            <CardTitle className="font-headline text-lg flex justify-between items-center">
-              Filtros
-              {hasActiveFilters && (
-                <Button variant="ghost" size="sm" onClick={resetFilters}>
-                  <X className="mr-2 h-4 w-4" />
-                  Restablecer Filtros
-                </Button>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
+          <CardContent className="pt-6">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+              <div className="xl:col-span-2">
                 <label className="block text-sm font-medium text-foreground mb-2">
                   Rango de Precios: ${priceRange[0]} - ${priceRange[1]}
                 </label>
@@ -94,7 +89,29 @@ export function CatalogClient() {
                 onValueChange={setSelectedColor}
                 items={colors.map(c => ({ value: c, label: c }))}
               />
+               <FilterSelect
+                label="M² (mínimo)"
+                placeholder="Cualquier Tamaño"
+                value={selectedSqMeters}
+                onValueChange={setSelectedSqMeters}
+                items={sqMeters.map(s => ({ value: s.toString(), label: `${s}m²` }))}
+              />
+              <FilterSelect
+                label="Ubicación"
+                placeholder="Cualquier Ubicación"
+                value={selectedLocation}
+                onValueChange={setSelectedLocation}
+                items={locations.map(l => ({ value: l, label: l }))}
+              />
             </div>
+             {hasActiveFilters && (
+                <div className="mt-4 flex justify-end">
+                    <Button variant="ghost" size="sm" onClick={resetFilters}>
+                        <X className="mr-2 h-4 w-4" />
+                        Restablecer Filtros
+                    </Button>
+                </div>
+              )}
           </CardContent>
         </Card>
       </div>

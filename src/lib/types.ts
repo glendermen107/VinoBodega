@@ -8,4 +8,6 @@ export type WineCellar = {
   image: string;
   description: string;
   features: string[];
+  sqMeters: number;
+  location: 'Interior' | 'Exterior';
 };

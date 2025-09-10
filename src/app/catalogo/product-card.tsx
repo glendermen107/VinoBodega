@@ -102,6 +102,8 @@ export function ProductCard({ product }: { product: WineCellar }) {
                 <Badge variant="outline">Capacidad: {product.capacity} botellas</Badge>
                 <Badge variant="outline">Material: {product.material}</Badge>
                 <Badge variant="outline">Color: {product.color}</Badge>
+                <Badge variant="outline">Tamaño: {product.sqMeters} M²</Badge>
+                <Badge variant="outline">Ubicación: {product.location}</Badge>
                 {product.features.map(f => <Badge key={f} variant="outline">{f}</Badge>)}
               </div>
             </div>
